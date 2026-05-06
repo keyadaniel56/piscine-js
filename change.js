@@ -1,12 +1,8 @@
-
-
 function get(key) {
-    return sourceObject[key];
+    return globalThis.sourceObject[key];
 }
-
 
 function set(key, value) {
-    sourceObject[key] = value;
+    globalThis.sourceObject[key] = value;
     return value;
 }
-
