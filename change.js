@@ -1,8 +1,15 @@
+const sourceObject = {
+  num: 42,
+  bool: true,
+  str: "some text",
+  log: console.log,
+};
+
 function get(key) {
-    return globalThis.sourceObject[key];
+  return sourceObject[key];
 }
 
 function set(key, value) {
-    globalThis.sourceObject[key] = value;
-    return value;
+  sourceObject[key] = value;
+  return value;
 }
