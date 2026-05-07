@@ -1,2 +1,2 @@
-export const smalls = -Number.MAX_VALUE;
+export const smalls = -Infinity;
 export const biggie = Infinity;
