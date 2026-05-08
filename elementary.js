@@ -8,13 +8,16 @@ export  function divide(a,b){
 }
 
 
-export function modulo(a,b){
-    if (b===0)return NaN;
+export function modulo(a, b) {
+    if (b === 0) return NaN;
+    if (a < 0) return -modulo(-a, b);
+    if (b < 0) return modulo(a, -b);
+    if (a < b) return a;
 
-    let positiveB=b<0?-b:b;
-
-    
-    return a < positiveB ? a : modulo(a - positiveB, positiveB);
+    return modulo(a - b, b);
 }
+
+console.log(modulo(-123, 22));
+
 console.log(multiply(-4,-3))
-console.log(modulo(10, 3)); 
+console.log(modulo(-123, 22)); 
