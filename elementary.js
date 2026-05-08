@@ -9,7 +9,12 @@ export  function divide(a,b){
 
 
 export function modulo(a,b){
-    return b==0?Nan:a<b?a:modulo(a-b,b);
+    if (b===0)return NaN;
+
+    let positiveB=b<0?-b:b;
+
+    
+    return a < positiveB ? a : modulo(a - positiveB, positiveB);
 }
 console.log(multiply(-4,-3))
 console.log(modulo(10, 3)); 
