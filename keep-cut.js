@@ -19,8 +19,8 @@ export function keepLast(str) {
 }
 
 export function keepFirstLast(str) {
-    if (str.length <= 2) {
-        return str;
+    if (str.length <= 4) {
+        return str.slice(0, 1) + str.slice(-1);
     }
 
     return str.slice(0, 2) + str.slice(-2);
