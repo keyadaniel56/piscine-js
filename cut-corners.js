@@ -1,34 +1,30 @@
-export function round(n) {
-    const floored = floor(n);
-    if (n - floored >= 0.5) {
-        return floored + 1;
+export function trunc(n) {
+    if (n < 0) return -trunc(-n);
+    let result = 0;
+    let step = 1;
+    while (step * 2 <= n) step *= 2;
+    while (step >= 1) {
+        while (result + step <= n) result += step;
+        step /= 2;
     }
-    return floored;
-}
-
-export function ceil(n) {
-    const floored = floor(n);
-    if (n === floored) {
-        return n;
-    }
-    return floored + 1;
+    return result;
 }
 
 export function floor(n) {
-    const truncated = trunc(n);
-    if (n < 0 && n !== truncated) {
-        return truncated - 1;
-    }
-    return truncated;
+    const t = trunc(n);
+    if (n < 0 && n !== t) return t - 1;
+    return t;
 }
 
-export function trunc(n) {
-    if (n < 0) {
-        return -trunc(-n);
-    }
-    let result = 0;
-    while (result + 1 <= n) {
-        result++;
-    }
-    return result;
+export function ceil(n) {
+    const t = trunc(n);
+    if (n === t) return n;
+    if (n > 0) return t + 1;
+    return t;
+}
+
+export function round(n) {
+    const f = floor(n);
+    if (n - f >= 0.5) return f + 1;
+    return f;
 }
