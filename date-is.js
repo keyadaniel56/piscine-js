@@ -1,10 +1,12 @@
 /**
- * Checks if a given Date object is valid.
- * @param {Date} date
+ * Checks if a given value is a valid date.
+ * Accepts a Date object, number (timestamp), or date string.
+ * @param {Date|number|string} date
  * @returns {boolean}
  */
 function isValid(date) {
-  return date instanceof Date && !isNaN(date.getTime());
+  const d = date instanceof Date ? date : new Date(date);
+  return !isNaN(d.getTime());
 }
 
 /**
@@ -54,6 +56,7 @@ function isPast(date) {
 
   console.log(isValid(date1));                   // true
   console.log(isValid(invalid));                 // false
+  console.log(isValid(Date.now()));              // true  (number timestamp)
   console.log(isAfter(date1, date2));            // true
   console.log(isBefore(date2, date1));           // true
   console.log(isFuture(new Date("2999-01-01"))); // true
