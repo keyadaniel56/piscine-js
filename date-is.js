@@ -1,8 +1,11 @@
 function isValid(date) {
-  if (!(date instanceof Date)) {
-    return false;
+  if (date instanceof Date) {
+    return !isNaN(date.getTime());
   }
-  return !isNaN(date.getTime());
+  if (typeof date === 'number') {
+    return !isNaN(date);
+  }
+  return false;
 }
 
 function isAfter(date1, date2) {
