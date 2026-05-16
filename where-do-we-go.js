@@ -9,7 +9,9 @@ function explore() {
     section.style.background = `url('./where-do-we-go_images/${imageName}.jpg')`;
     section.style.backgroundSize = "cover";
     section.style.backgroundPosition = "center";
+    section.style.width = "100vw";
     section.style.height = "100vh";
+    section.style.display = "block";
     document.body.appendChild(section);
   });
 
@@ -64,4 +66,4 @@ function explore() {
   });
 }
 
-explore();
+document.addEventListener("DOMContentLoaded", explore);
