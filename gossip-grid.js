@@ -90,7 +90,9 @@ export const grid = () => {
       const gossipDiv = document.createElement('div');
       gossipDiv.className = 'gossip';
       gossipDiv.textContent = newGossip;
-      document.body.appendChild(gossipDiv);
+      
+      // Insert new gossip right after the form
+      form.insertAdjacentElement('afterend', gossipDiv);
       
       // Apply current styles to new gossip
       updateStyles();
