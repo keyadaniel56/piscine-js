@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find the Architect - Bonanno Pisano</title>
+  <link rel="stylesheet" href="get-them-all.css">
+</head>
+<body>
+  <header>
+    <h1>Find the Architect of the Leaning Tower of Pisa</h1>
+    <p>Use the buttons below to narrow down your search and identify Bonanno Pisano</p>
+  </header>
+
+  <nav class="controls">
+    <button id="btn-architects">1. Get All Architects</button>
+    <button id="btn-classical">2. Get Classical Architects</button>
+    <button id="btn-active">3. Get Active Classical</button>
+    <button id="btn-bonanno">4. Find Bonanno Pisano</button>
+  </nav>
+
+  <main class="hall">
+    <section class="architects">
+      <h2>The Grand Hall of Architects</h2>
+      
+      <div class="person">
+        <span>Guard</span>
+      </div>
+      
+      <a href="#" class="classical active" id="BonannoPisano">
+        Bonanno Pisano
+      </a>
+      
+      <div class="person">
+        <span>Visitor</span>
+      </div>
+      
+      <a href="#" class="classical active">
+        Andrea Palladio
+      </a>
+      
+      <a href="#" class="classical">
+        Filippo Brunelleschi
+      </a>
+      
+      <div class="person">
+        <span>Servant</span>
+      </div>
+      
+      <a href="#" class="modern active">
+        Frank Lloyd Wright
+      </a>
+      
+      <a href="#" class="classical active">
+        Leon Battista Alberti
+      </a>
+      
+      <div class="person">
+        <span>Merchant</span>
+      </div>
+      
+      <a href="#" class="modern">
+        Le Corbusier
+      </a>
+      
+      <a href="#" class="classical">
+        Michelangelo
+      </a>
+      
+      <div class="person">
+        <span>Cook</span>
+      </div>
+      
+      <a href="#" class="modern active">
+        Zaha Hadid
+      </a>
+      
+      <a href="#" class="classical active">
+        Donato Bramante
+      </a>
+      
+      <div class="person">
+        <span>Musician</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="result" class="result"></div>
+  </footer>
+
+  <script type="module">
+    import { getArchitects, getClassical, getActive, getBonannoPisano } from './get-them-all.js';
+
+    const resultDiv = document.getElementById('result');
+
+    function highlightElements(elements, color) {
+      // Clear previous highlights
+      document.querySelectorAll('.highlight').forEach(el => {
+        el.classList.remove('highlight', 'highlight-primary', 'highlight-secondary');
+      });
+
+      if (Array.isArray(elements[0])) {
+        // Two arrays case
+        elements[0].forEach(el => {
+          el.classList.add('highlight', 'highlight-primary');
+        });
+        elements[1].forEach(el => {
+          el.classList.add('highlight', 'highlight-secondary');
+        });
+      } else {
+        // Single element + array case
+        elements[0].classList.add('highlight', 'highlight-primary');
+        elements[1].forEach(el => {
+          el.classList.add('highlight', 'highlight-secondary');
+        });
+      }
+    }
+
+    document.getElementById('btn-architects').addEventListener('click', () => {
+      const [architects, nonArchitects] = getArchitects();
+      highlightElements([architects, nonArchitects]);
+      resultDiv.innerHTML = `
+        <strong>Architects found:</strong> ${architects.length} (highlighted in green)<br>
+        <strong>Non-architects:</strong> ${nonArchitects.length} (highlighted in blue)
+      `;
+    });
+
+    document.getElementById('btn-classical').addEventListener('click', () => {
+      const [classical, nonClassical] = getClassical();
+      highlightElements([classical, nonClassical]);
+      resultDiv.innerHTML = `
+        <strong>Classical architects:</strong> ${classical.length} (highlighted in green)<br>
+        <strong>Non-classical architects:</strong> ${nonClassical.length} (highlighted in blue)
+      `;
+    });
+
+    document.getElementById('btn-active').addEventListener('click', () => {
+      const [active, nonActive] = getActive();
+      highlightElements([active, nonActive]);
+      resultDiv.innerHTML = `
+        <strong>Active classical architects:</strong> ${active.length} (highlighted in green)<br>
+        <strong>Non-active classical architects:</strong> ${nonActive.length} (highlighted in blue)
+      `;
+    });
+
+    document.getElementById('btn-bonanno').addEventListener('click', () => {
+      const [bonanno, others] = getBonannoPisano();
+      highlightElements([bonanno, others]);
+      resultDiv.innerHTML = `
+        <strong>🎯 Target Found!</strong><br>
+        <strong>Bonanno Pisano:</strong> ${bonanno.textContent.trim()} (highlighted in green)<br>
+        <strong>Other active classical architects:</strong> ${others.length} (highlighted in blue)
+      `;
+    });
+  </script>
+</body>
+</html>
