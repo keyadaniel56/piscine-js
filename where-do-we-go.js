@@ -5,9 +5,9 @@ function explore() {
   // Create a fullscreen <section> for each place
   places.forEach((place) => {
     const section = document.createElement("section");
-    // Image filename: lowercase name, spaces replaced with hyphens
     const imageName = place.name.toLowerCase().replace(/\s+/g, "-");
     section.style.background = `url("./where-do-we-go_images/${imageName}.jpg")`;
+    section.style.width = "100vw";
     section.style.height = "100vh";
     document.body.appendChild(section);
   });
@@ -53,7 +53,6 @@ function explore() {
   window.addEventListener("scroll", () => {
     const currentScrollY = window.scrollY;
 
-    // Compass direction
     if (currentScrollY > lastScrollY) {
       directionEl.textContent = "S";
     } else if (currentScrollY < lastScrollY) {
@@ -61,7 +60,6 @@ function explore() {
     }
     lastScrollY = currentScrollY;
 
-    // Update location based on which section is at the viewport centre
     const activeIndex = getActiveIndex();
     updateLocation(places[activeIndex]);
   });
