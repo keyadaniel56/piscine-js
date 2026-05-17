@@ -11,8 +11,7 @@ export const explore = () => {
   // Create sections for each place
   sortedPlaces.forEach(place => {
     const section = document.createElement('section');
-    const imageName = place.name.toLowerCase().replace(/[\s,]+/g, '-').replace(/-+/g, '-');
-    section.style.background = `url("./where-do-we-go_images/${imageName}.jpg")`;
+    section.style.background = `url("./where-do-we-go_images/${place.name}.jpg")`;
     section.style.backgroundSize = 'cover';
     section.style.backgroundPosition = 'center';
     section.style.height = '100vh';
