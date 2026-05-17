@@ -66,5 +66,3 @@ function explore() {
     updateLocation(places[activeIndex]);
   });
 }
-
-explore();
