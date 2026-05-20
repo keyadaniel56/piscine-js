@@ -42,7 +42,12 @@ function cartTotal(cart) {
   return mapEntries(cart, ([item, grams]) => {
     const nutrition = nutritionDB[item];
     const scaled = mapEntries(nutrition, ([nutrient, per100g]) => {
-      return [nutrient, (per100g * grams) / 100];
+      const value = (per100g * grams) / 100;
+      // Round to same number of decimal places as the source value
+      const srcDecimals = (per100g.toString().split('.')[1] || '').length;
+      const gramsDecimals = (grams.toString().split('.')[1] || '').length;
+      const precision = Math.max(srcDecimals, gramsDecimals);
+      return [nutrient, parseFloat(value.toFixed(precision))];
     });
     return [item, scaled];
   });
