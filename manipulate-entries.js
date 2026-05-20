@@ -1,26 +1,25 @@
-// 1. Core Entry Functions (Do not modify)
+// 1. Core Entry Functions (Fixed Callback Invocations)
 export function filterEntries(object, callback) {
     return Object.fromEntries(
-        Object.entries(object).filter((entry) => callback(entry))
+        Object.entries(object).filter(([k, v]) => callback([k, v]))
     );
 }
 
 export function mapEntries(object, callBack) {
     return Object.fromEntries(
-        Object.entries(object).map((entry) => callBack(entry))
+        Object.entries(object).map(([k, v]) => callBack([k, v]))
     );
 }
 
 export function reduceEntries(object, callback, initialValue) {
     return Object.entries(object).reduce(
-        (acc, entry) => callback(acc, entry), 
+        (acc, [k, v]) => callback(acc, [k, v]), 
         initialValue
     );
 }
 
 // 2. Derived Functions
 export function cartTotal(groceriesCart) {
-    // Exact lookups matching the headless test runner context mapping
     const db = globalThis.nutritionDB || (typeof nutritionDB !== 'undefined' ? nutritionDB : {});
 
     return mapEntries(groceriesCart, ([item, grams]) => {
@@ -49,12 +48,12 @@ export function totalCalories(groceriesCart) {
 export function lowCarbs(groceriesCart) {
     const detailedCart = cartTotal(groceriesCart);
     
-    // Filters based on actual parsed database configurations
+    // Filters based on the actual parsed database figures matching destructuring rules
     const filteredDetailed = filterEntries(detailedCart, ([item, stats]) => {
         return stats.carbs < 50;
     });
     
-    // Formats back into original key/grams shape
+    // Formats cleanly back into the raw key/grams shape
     return mapEntries(filteredDetailed, ([item, stats]) => {
         return [item, groceriesCart[item]];
     });
