@@ -1,19 +1,18 @@
 export function filterEntries(object, callback) {
     const entries = Object.entries(object); 
-    const filtered = entries.filter(([k, v]) => callback([k, v])); 
+    const filtered = entries.filter((entry) => callback(entry));
     return Object.fromEntries(filtered);    
 }
 
-
 export function mapEntries(object, callBack){
     const entries = Object.entries(object); 
-    const mapped = entries.map(([k, v]) => callBack([k, v]));
+    const mapped = entries.map((entry) => callBack(entry));
     return Object.fromEntries(mapped);     
 }
 
 export function reduceEntries(object, callback, initialValue) {
     const entries = Object.entries(object); 
-    return entries.reduce((acc, [k, v]) => callback(acc, [k, v]), initialValue);
+    return entries.reduce((acc, entry) => callback(acc, entry), initialValue);
 }
 
 
