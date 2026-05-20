@@ -27,12 +27,11 @@ function reduceEntries(object, callback, initialValue) {
   return Object.entries(object).reduce(callback, initialValue);
 }
 
-// Derived functions
-
 function totalCalories(cart) {
-  return reduceEntries(cart, (acc, [item, grams]) => {
+  const total = reduceEntries(cart, (acc, [item, grams]) => {
     return acc + (nutritionDB[item].calories * grams) / 100;
   }, 0);
+  return Math.round(total * 10) / 10;
 }
 
 function lowCarbs(cart) {
