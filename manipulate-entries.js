@@ -17,8 +17,11 @@ export function reduceEntries(object, callback, initialValue) {
 
 
 export function cartTotal(groceriesCart) {
+   
+    const db = typeof nutritionDB !== 'undefined' ? nutritionDB : globalThis.nutritionDB;
+
     return mapEntries(groceriesCart, ([item, grams]) => {
-        const itemStats = nutritionDB[item];
+        const itemStats = db ? db[item] : {}; 
         const scale = grams / 100;
         const calculatedStats = {};
         for (let nutrient in itemStats) {
@@ -29,6 +32,7 @@ export function cartTotal(groceriesCart) {
         return [item, calculatedStats];
     });
 }
+
 
 export function totalCalories(groceriesCart) {
     const detailedCart = cartTotal(groceriesCart);
