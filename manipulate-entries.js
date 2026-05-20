@@ -50,8 +50,9 @@ export function lowCarbs(groceriesCart) {
     
     // Filters based on low-carb items in the nutrition database
     const filteredDetailed = filterEntries(detailedCart, ([item, stats]) => {
-        const carbs = stats?.carbs ?? stats?.carbohydrates ?? stats?.carbohydrate;
-        return typeof carbs === 'number' && carbs < 50;
+        const carbKey = Object.keys(stats || {}).find((key) => /carb/i.test(key));
+        const carbs = carbKey ? Number(stats[carbKey]) : NaN;
+        return Number.isFinite(carbs) && carbs < 50;
     });
     
     // Formats cleanly back into the raw key/grams shape
