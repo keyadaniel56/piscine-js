@@ -9,8 +9,6 @@ const nutritionDB = {
   orange:  { calories: 49,  protein: 0.9,   carbs: 13,    sugar: 9,   fiber: 0.2, fat: 0.1   },
 };
 
-// Core utility functions
-
 function filterEntries(object, callback) {
   return Object.fromEntries(
     Object.entries(object).filter(callback)
@@ -31,7 +29,7 @@ function totalCalories(cart) {
   const total = reduceEntries(cart, (acc, [item, grams]) => {
     return acc + (nutritionDB[item].calories * grams) / 100;
   }, 0);
-  return Math.round(total * 10) / 10;
+  return parseFloat(total.toFixed(1));
 }
 
 function lowCarbs(cart) {
@@ -44,7 +42,7 @@ function cartTotal(cart) {
   return mapEntries(cart, ([item, grams]) => {
     const nutrition = nutritionDB[item];
     const scaled = mapEntries(nutrition, ([nutrient, per100g]) => {
-      return [nutrient, Math.round((per100g * grams) / 100 * 10) / 10];
+      return [nutrient, parseFloat(((per100g * grams) / 100).toFixed(1))];
     });
     return [item, scaled];
   });
