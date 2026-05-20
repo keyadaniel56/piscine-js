@@ -25,3 +25,4 @@ export function omit(obj, arr) {
         return result;
     }, {});
 }
+
