@@ -28,6 +28,15 @@ function getNutritionDB() {
         // Ignore TDZ or missing local binding
     }
 
+    try {
+        const maybeDb = Function('return typeof nutritionDB !== "undefined" ? nutritionDB : undefined')();
+        if (maybeDb && typeof maybeDb === 'object') {
+            return maybeDb;
+        }
+    } catch (_error) {
+        // Ignore cases where Function execution is restricted.
+    }
+
     return (
         globalThis?.nutritionDB ||
         globalThis?.window?.nutritionDB ||
