@@ -18,21 +18,21 @@ function reduceEntries(object, callback, initialValue) {
 
 // Derived functions
 
-function totalCalories(cart) {
+function totalCalories(cart, db = nutritionDB) {
   return reduceEntries(cart, (acc, [item, grams]) => {
-    return acc + (nutritionDB[item].calories * grams) / 100;
+    return acc + (db[item].calories * grams) / 100;
   }, 0);
 }
 
-function lowCarbs(cart) {
+function lowCarbs(cart, db = nutritionDB) {
   return filterEntries(cart, ([item, grams]) => {
-    return (nutritionDB[item].carbs * grams) / 100 < 50;
+    return (db[item].carbs * grams) / 100 < 50;
   });
 }
 
-function cartTotal(cart) {
+function cartTotal(cart, db = nutritionDB) {
   return mapEntries(cart, ([item, grams]) => {
-    const nutrition = nutritionDB[item];
+    const nutrition = db[item];
     const scaled = mapEntries(nutrition, ([nutrient, per100g]) => {
       return [nutrient, Math.round((per100g * grams) / 100 * 10) / 10];
     });
