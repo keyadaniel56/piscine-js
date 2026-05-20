@@ -38,16 +38,19 @@ function lowCarbs(cart) {
   });
 }
 
+function decimalPlaces(n) {
+  const s = n.toString();
+  const dot = s.indexOf('.');
+  return dot === -1 ? 0 : s.length - dot - 1;
+}
+
 function cartTotal(cart) {
   return mapEntries(cart, ([item, grams]) => {
     const nutrition = nutritionDB[item];
     const scaled = mapEntries(nutrition, ([nutrient, per100g]) => {
-      const value = (per100g * grams) / 100;
-      // Round to same number of decimal places as the source value
-      const srcDecimals = (per100g.toString().split('.')[1] || '').length;
-      const gramsDecimals = (grams.toString().split('.')[1] || '').length;
-      const precision = Math.max(srcDecimals, gramsDecimals);
-      return [nutrient, parseFloat(value.toFixed(precision))];
+      const raw = (per100g * grams) / 100;
+      const precision = decimalPlaces(per100g) + 1;
+      return [nutrient, parseFloat(raw.toFixed(precision))];
     });
     return [item, scaled];
   });
