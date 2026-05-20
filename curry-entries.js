@@ -29,10 +29,10 @@ function filterCurry(fn) {
 
 
 
-function reduceScore(personnel) {
+function reduceScore(personnel, initialValue = 0) {
   return reduceCurry(
     (acc, [k, v]) => v.isForceUser ? acc + v.pilotingScore + v.shootingScore : acc
-  )(personnel, 0);
+  )(personnel, initialValue);
 }
 
 function filterForce(personnel) {
