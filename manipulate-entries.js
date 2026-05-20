@@ -42,7 +42,7 @@ function cartTotal(cart) {
   return mapEntries(cart, ([item, grams]) => {
     const nutrition = nutritionDB[item];
     const scaled = mapEntries(nutrition, ([nutrient, per100g]) => {
-      return [nutrient, parseFloat(((per100g * grams) / 100).toFixed(1))];
+      return [nutrient, (per100g * grams) / 100];
     });
     return [item, scaled];
   });
