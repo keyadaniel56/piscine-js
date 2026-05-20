@@ -19,44 +19,22 @@ export function reduceEntries(object, callback, initialValue) {
 }
 
 // 2. Derived Functions
-function isNutritionDB(db) {
-    return (
-        db &&
-        typeof db === 'object' &&
-        Object.keys(db).some((item) => {
-            const itemStats = db[item];
-            return (
-                itemStats &&
-                typeof itemStats === 'object' &&
-                Object.keys(itemStats).some((nutrient) => /carb|calories|protein|sugar|fiber|fat/i.test(nutrient))
-            );
-        })
-    );
-}
-
 function getNutritionDB() {
     try {
-        if (typeof nutritionDB !== 'undefined' && isNutritionDB(nutritionDB)) {
+        if (typeof nutritionDB !== 'undefined') {
             return nutritionDB;
         }
     } catch (_error) {
         // Ignore TDZ or missing local binding
     }
 
-    const candidates = [
-        globalThis?.nutritionDB,
-        globalThis?.window?.nutritionDB,
-        globalThis?.self?.nutritionDB,
-        globalThis?.global?.nutritionDB,
-    ];
-
-    for (const candidate of candidates) {
-        if (isNutritionDB(candidate)) {
-            return candidate;
-        }
-    }
-
-    return {};
+    return (
+        globalThis?.nutritionDB ||
+        globalThis?.window?.nutritionDB ||
+        globalThis?.self?.nutritionDB ||
+        globalThis?.global?.nutritionDB ||
+        {}
+    );
 }
 
 export function cartTotal(groceriesCart) {
