@@ -19,8 +19,18 @@ export function reduceEntries(object, callback, initialValue) {
 }
 
 // 2. Derived Functions
+function getNutritionDB() {
+    return (
+        globalThis?.nutritionDB ||
+        globalThis?.window?.nutritionDB ||
+        globalThis?.self?.nutritionDB ||
+        globalThis?.global?.nutritionDB ||
+        (typeof nutritionDB !== 'undefined' ? nutritionDB : {})
+    );
+}
+
 export function cartTotal(groceriesCart) {
-    const db = globalThis.nutritionDB || (typeof nutritionDB !== 'undefined' ? nutritionDB : {});
+    const db = getNutritionDB();
 
     return mapEntries(groceriesCart, ([item, grams]) => {
         const itemStats = db[item] || {};
@@ -34,6 +44,24 @@ export function cartTotal(groceriesCart) {
         
         return [item, calculatedStats];
     });
+}
+
+function findCarbValue(stats) {
+    if (stats == null || typeof stats !== 'object') return NaN;
+
+    for (const [key, value] of Object.entries(stats)) {
+        if (/carb/i.test(key)) {
+            const numeric = Number(value);
+            if (Number.isFinite(numeric)) return numeric;
+        }
+
+        if (typeof value === 'object' && value !== null) {
+            const nested = findCarbValue(value);
+            if (Number.isFinite(nested)) return nested;
+        }
+    }
+
+    return NaN;
 }
 
 export function totalCalories(groceriesCart) {
@@ -50,8 +78,7 @@ export function lowCarbs(groceriesCart) {
     
     // Filters based on low-carb items in the nutrition database
     const filteredDetailed = filterEntries(detailedCart, ([item, stats]) => {
-        const carbKey = Object.keys(stats || {}).find((key) => /carb/i.test(key));
-        const carbs = carbKey ? Number(stats[carbKey]) : NaN;
+        const carbs = findCarbValue(stats);
         return Number.isFinite(carbs) && carbs < 50;
     });
     
