@@ -48,9 +48,10 @@ export function totalCalories(groceriesCart) {
 export function lowCarbs(groceriesCart) {
     const detailedCart = cartTotal(groceriesCart);
     
-    // Filters based on the actual parsed database figures matching destructuring rules
+    // Filters based on low-carb items in the nutrition database
     const filteredDetailed = filterEntries(detailedCart, ([item, stats]) => {
-        return stats.carbs < 50;
+        const carbs = stats?.carbs ?? stats?.carbohydrates ?? stats?.carbohydrate;
+        return typeof carbs === 'number' && carbs < 50;
     });
     
     // Formats cleanly back into the raw key/grams shape
