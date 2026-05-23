@@ -1,4 +1,4 @@
-function retry(count, callback) {
+export function retry(count, callback) {
   return async function (...args) {
     let attempts = 0;
     let lastError;
@@ -16,7 +16,7 @@ function retry(count, callback) {
   };
 }
 
-function timeout(delay, callback) {
+export function timeout(delay, callback) {
   return async function (...args) {
     const timer = new Promise((_, reject) =>
       setTimeout(() => reject(new Error('timeout')), delay)
@@ -25,5 +25,3 @@ function timeout(delay, callback) {
     return Promise.race([callback(...args), timer]);
   };
 }
-
-module.exports = { retry, timeout };
