@@ -5,9 +5,10 @@ export async function getJSON(path, params) {
 
   if (response.ok === false) throw new Error(response.statusText);
 
-  const json = await response.json();
+  const json = typeof response.json === 'function'
+    ? await response.json()
+    : response;
 
   if ('error' in json) throw new Error(json.error);
   if ('data'  in json) return json.data;
 }
-
