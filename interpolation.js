@@ -5,11 +5,12 @@ function interpolation({ step, start, end, duration, callback }) {
   function invoke(i) {
     if (i >= step) return;
 
-    const x = i / step;
-    const y = start + stepSize * i;
-    callback([x, y]);
-
-    setTimeout(() => invoke(i + 1), interval);
+    setTimeout(() => {
+      const x = i / step;
+      const y = start + stepSize * i;
+      callback([x, y]);
+      invoke(i + 1);
+    }, interval);
   }
 
   invoke(0);
