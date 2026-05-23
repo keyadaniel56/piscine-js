@@ -15,3 +15,15 @@ function retry(count, callback) {
     throw lastError;
   };
 }
+
+function timeout(delay, callback) {
+  return async function (...args) {
+    const timer = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('timeout')), delay)
+    );
+
+    return Promise.race([callback(...args), timer]);
+  };
+}
+
+module.exports = { retry, timeout };
