@@ -1,13 +1,12 @@
 function interpolation({ step, start, end, duration, callback }) {
   const interval  = duration / step;
-  const increment = (end - start) / step * duration;
 
   function invoke(i) {
     if (i >= step) return;
 
     setTimeout(() => {
-      const x = i / step;
-      const y = start + increment * (i + 1);
+      const x = start + i / step;
+      const y = (i + 1) * interval;
       callback([x, y]);
       invoke(i + 1);
     }, interval);
