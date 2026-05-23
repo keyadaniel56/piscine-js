@@ -10,3 +10,4 @@ export async function getJSON(path, params) {
   if ('error' in json) throw new Error(json.error);
   if ('data'  in json) return json.data;
 }
+
