@@ -13,9 +13,9 @@ export function throttle(fn, delay) {
 
 
 function opThrottle(fn, delay, options = {}) {
-  const leading  = options.leading  ?? false;  // was: true
-  const trailing = options.trailing ?? true;
-  
+  const leading  = options.leading  ?? false;
+  const trailing = options.trailing ?? false;  
+
   let lastCall    = 0;
   let timer       = null;
   let lastArgs    = null;
