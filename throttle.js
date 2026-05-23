@@ -13,9 +13,9 @@ export function throttle(fn, delay) {
 
 
 function opThrottle(fn, delay, options = {}) {
-  const leading  = options.leading  ?? true;
+  const leading  = options.leading  ?? false;  // was: true
   const trailing = options.trailing ?? true;
-
+  
   let lastCall    = 0;
   let timer       = null;
   let lastArgs    = null;
@@ -37,12 +37,10 @@ function opThrottle(fn, delay, options = {}) {
     lastContext = this;
 
     if (remaining <= 0) {
-      // Outside the delay window — safe to fire on the leading edge
       if (timer) { clearTimeout(timer); timer = null; }
       lastCall = now;
       if (leading) fn.apply(this, args);
     } else if (trailing && !timer) {
-      // Inside the window — schedule a trailing call for the end
       timer = setTimeout(invokeTrailing, remaining);
     }
   };
