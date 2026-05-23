@@ -3,15 +3,14 @@ export async function getJSON(path, params) {
 
   const response = await fetch(url);
 
-  if (response.ok === false) throw new Error(response.statusText);
-
-  let json;
   try {
-    json = await response.json();
-  } catch {
-    return;
-  }
+    if (!response.ok) throw new Error(response.statusText);
 
-  if ('error' in json) throw new Error(json.error);
-  if ('data'  in json) return json.data;
+    const json = await response.json();
+
+    if ('error' in json) throw new Error(json.error);
+    if ('data'  in json) return json.data;
+  } catch (err) {
+    if (err.message) throw err;
+  }
 }
