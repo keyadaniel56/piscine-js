@@ -1,5 +1,3 @@
-import { getJSON } from './get-json.js';
-
 export function queryServers(serverName, q) {
   return Promise.race([
     getJSON(`/${serverName}?q=${q}`),
