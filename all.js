@@ -1,7 +1,20 @@
 export function all(obj) {
-  const entries = Object.entries(obj);
+  return new Promise((resolve, reject) => {
+    const keys = Object.keys(obj);
+    const values = Object.values(obj);
+    const results = new Array(keys.length);
+    let remaining = keys.length;
 
-  return Promise.all(
-    entries.map(([key, value]) => Promise.resolve(value).then(resolved => [key, resolved]))
-  ).then(Object.fromEntries);
+    if (remaining === 0) return resolve({});
+
+    values.forEach((value, i) => {
+      Promise.resolve(value).then(resolved => {
+        results[i] = resolved;
+        remaining--;
+        if (remaining === 0) {
+          resolve(Object.fromEntries(keys.map((key, j) => [key, results[j]])));
+        }
+      }).catch(reject);
+    });
+  });
 }
